@@ -1,0 +1,157 @@
+import 'package:flutter/material.dart';
+
+void main() {
+runApp(const BloomApp());
+}
+
+class BloomApp extends StatelessWidget {
+const BloomApp({super.key});
+
+@override
+Widget build(BuildContext context) {
+return MaterialApp(
+debugShowCheckedModeBanner: false,
+home: const HomeScreen(),
+);
+}
+}
+
+class HomeScreen extends StatelessWidget {
+const HomeScreen({super.key});
+
+@override
+Widget build(BuildContext context) {
+return Scaffold(
+backgroundColor: const Color(0xFFF5F0E6),
+body: SafeArea(
+child: Padding(
+padding: const EdgeInsets.all(24),
+child: Column(
+crossAxisAlignment: CrossAxisAlignment.start,
+children: [
+const Text(
+'Bloom',
+style: TextStyle(
+fontSize: 36,
+color: Color(0xFF526344),
+fontWeight: FontWeight.w500,
+),
+),
+const SizedBox(height: 8),
+const Text(
+'Welcome to your little garden 🌿',
+style: TextStyle(
+fontSize: 16,
+color: Color(0xFF777568),
+),
+),
+const SizedBox(height: 28),
+// Search bar
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            height: 50,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: const Row(
+              children: [
+                Icon(Icons.search, color: Color(0xFF7B846B)),
+                SizedBox(width: 10),
+                Text(
+                  'Search plants...',
+                  style: TextStyle(color: Color(0xFFAAA69B)),
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 28),
+
+          const Text(
+            'Explore Plants',
+            style: TextStyle(
+              fontSize: 23,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF526344),
+            ),
+          ),
+
+          const SizedBox(height: 16),
+
+          // Plant cards
+          Expanded(
+            child: ListView(
+              children: [
+                plantCard(
+                  'Monstera',
+                  'Easy to care for',
+                  '🌿',
+                  const Color(0xFFE5E8D9),
+                ),
+                const SizedBox(height: 16),
+                plantCard(
+                  'Peace Lily',
+                  'Loves indirect light',
+                  '🪴',
+                  const Color(0xFFEDE4D5),
+                ),
+                const SizedBox(height: 16),
+                plantCard(
+                  'Lavender',
+                  'Enjoys sunny places',
+                  '💜',
+                  const Color(0xFFE8DFE8),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  ),
+);
+}
+
+Widget plantCard(
+String name,
+String description,
+String emoji,
+Color color,
+) {
+return Container(
+padding: const EdgeInsets.all(20),
+decoration: BoxDecoration(
+color: color,
+borderRadius: BorderRadius.circular(22),
+),
+child: Row(
+children: [
+Text(emoji, style: const TextStyle(fontSize: 55)),
+const SizedBox(width: 18),
+Column(
+crossAxisAlignment: CrossAxisAlignment.start,
+children: [
+Text(
+name,
+style: const TextStyle(
+fontSize: 21,
+fontWeight: FontWeight.bold,
+color: Color(0xFF526344),
+),
+),
+const SizedBox(height: 6),
+Text(
+description,
+style: const TextStyle(
+color: Color(0xFF777568),
+fontSize: 14,
+),
+),
+],
+),
+],
+),
+);
+}
+}
