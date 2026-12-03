@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'plant_detials_screen.dart;
 void main() {
 runApp(const BloomApp());
 }
@@ -84,6 +84,7 @@ const SizedBox(height: 28),
             child: ListView(
               children: [
                 plantCard(
+                context,
                   'Monstera',
                   'Easy to care for',
                   '🌿',
@@ -91,6 +92,7 @@ const SizedBox(height: 28),
                 ),
                 const SizedBox(height: 16),
                 plantCard(
+                context,
                   'Peace Lily',
                   'Loves indirect light',
                   '🪴',
@@ -98,6 +100,7 @@ const SizedBox(height: 28),
                 ),
                 const SizedBox(height: 16),
                 plantCard(
+                context,
                   'Lavender',
                   'Enjoys sunny places',
                   '💜',
@@ -114,44 +117,57 @@ const SizedBox(height: 28),
 }
 
 Widget plantCard(
-String name,
-String description,
-String emoji,
-Color color,
-) {
-return Container(
-padding: const EdgeInsets.all(20),
-decoration: BoxDecoration(
-color: color,
-borderRadius: BorderRadius.circular(22),
-),
-child: Row(
-children: [
-Text(emoji, style: const TextStyle(fontSize: 55)),
-const SizedBox(width: 18),
-Column(
-crossAxisAlignment: CrossAxisAlignment.start,
-children: [
-Text(
-name,
-style: const TextStyle(
-fontSize: 21,
-fontWeight: FontWeight.bold,
-color: Color(0xFF526344),
-),
-),
-const SizedBox(height: 6),
-Text(
-description,
-style: const TextStyle(
-color: Color(0xFF777568),
-fontSize: 14,
-),
-),
-],
-),
-],
-),
-);
-}
-}
+    BuildContext context,
+    String name,
+    String description,
+    String emoji,
+    Color color,
+  ) {
+    return Material(
+      color: color,
+      borderRadius: BorderRadius.circular(22),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => PlantDetailsScreen(name: name, emoji: emoji),
+            ),
+          );
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Row(
+            children: [
+              PlantPhoto(name: name, emoji: emoji, width: 68, height: 68),
+              const SizedBox(width: 18),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      name,
+                      style: const TextStyle(
+                        fontSize: 21,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF526344),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      description,
+                      style: const TextStyle(
+                        color: Color(0xFF777568),
+                        fontSize: 14,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
