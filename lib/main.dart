@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'plant_detials_screen.dart;
+import 'plant_detials_screen.dart';
 void main() {
 runApp(const BloomApp());
 }
@@ -171,3 +171,4 @@ Widget plantCard(
       ),
     );
   }
+}
