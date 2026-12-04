@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'plant_detials_screen.dart';
+import 'profile_screen.dart';
 void main() {
 runApp(const BloomApp());
 }
@@ -29,13 +30,27 @@ padding: const EdgeInsets.all(24),
 child: Column(
 crossAxisAlignment: CrossAxisAlignment.start,
 children: [
-const Text(
-'Bloom',
-style: TextStyle(
-fontSize: 36,
-color: Color(0xFF526344),
-fontWeight: FontWeight.w500,
-),
+Row(
+  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  children: [
+    const Text(
+      'Bloom',
+      style: TextStyle(
+        fontSize: 36,
+        color: Color(0xFF526344),
+        fontWeight: FontWeight.w500,
+      ),
+    ),
+    IconButton(
+      icon: const Icon(Icons.person_outline, color: Color(0xFF526344)),
+      onPressed: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const ProfileScreen()),
+        );
+      },
+    ),
+  ],
 ),
 const SizedBox(height: 8),
 const Text(
