@@ -136,6 +136,24 @@ const SizedBox(height: 28),
                   '💜',
                   const Color(0xFFE8DFE8),
                 ),
+                const SizedBox(height: 16),
+Card(
+  child: ListTile(
+    leading: const Icon(Icons.local_florist),
+    title: const Text('Share a Plant – Grow Together'),
+    subtitle: const Text('Small sage plant available to give away or exchange'),
+    trailing: TextButton(
+      onPressed: () {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Contact the plant owner'),
+          ),
+        );
+      },
+      child: const Text('Contact'),
+    ),
+  ),
+),
               ],
             ),
           ),
