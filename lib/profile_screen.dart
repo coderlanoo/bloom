@@ -5,13 +5,49 @@ const _greenColor = Color(0xFF526344);
 const _greyColor = Color(0xFF777568);
 const _avatarBg = Color(0xFFE5E8D9);
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
-  static const String _userName = 'Bloom Gardener';
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  String _userName = 'Bloom Gardener';
+
   static const String _email = 'gardener@bloom.app';
   static const String _memberSince = 'December 2026';
   static const String _plantsCount = '3 plants';
+
+  Future<void> _editName() async {
+    final controller = TextEditingController(text: _userName);
+    final newName = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: _bgColor,
+        title: const Text('Edit name'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: const InputDecoration(hintText: 'Enter your name'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () =>
+                Navigator.pop(dialogContext, controller.text.trim()),
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+    if (newName != null && newName.isNotEmpty) {
+      setState(() => _userName = newName);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,17 +69,26 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          const Center(
-            child: Text(
-              _userName,
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: _greenColor,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Flexible(
+                child: Text(
+                  _userName,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: _greenColor,
+                  ),
+                ),
               ),
-            ),
+              IconButton(
+                icon: const Icon(Icons.edit_outlined, color: _greenColor),
+                onPressed: _editName,
+              ),
+            ],
           ),
-          const SizedBox(height: 6),
           const Center(
             child: Text(
               'Plant lover',
@@ -98,4 +143,4 @@ class _InfoCard extends StatelessWidget {
       ),
     );
   }
-} 
+}

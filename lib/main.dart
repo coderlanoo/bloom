@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'plant_detials_screen.dart';
 import 'profile_screen.dart';
+import 'settings_screen.dart';
 void main() {
 runApp(const BloomApp());
 }
@@ -41,6 +42,18 @@ Row(
         fontWeight: FontWeight.w500,
       ),
     ),
+    Row(
+  mainAxisSize: MainAxisSize.min,
+  children: [
+    IconButton(
+      icon: const Icon(Icons.settings_outlined, color: Color(0xFF526344)),
+      onPressed: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const SettingsScreen()),
+        );
+      },
+    ),
     IconButton(
       icon: const Icon(Icons.person_outline, color: Color(0xFF526344)),
       onPressed: () {
@@ -50,6 +63,8 @@ Row(
         );
       },
     ),
+  ],
+),
   ],
 ),
 const SizedBox(height: 8),
