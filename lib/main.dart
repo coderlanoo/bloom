@@ -7,15 +7,23 @@ runApp(const BloomApp());
 }
 
 class BloomApp extends StatelessWidget {
-const BloomApp({super.key});
+  const BloomApp({super.key});
 
-@override
-Widget build(BuildContext context) {
-return MaterialApp(
-debugShowCheckedModeBanner: false,
-home: const HomeScreen(),
-);
-}
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<bool>(
+      valueListenable: appDarkMode,
+      builder: (context, isDarkMode, child) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: ThemeData.light(),
+          darkTheme: ThemeData.dark(),
+          themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
+          home: const HomeScreen(),
+        );
+      },
+    );
+  }
 }
 
 class HomeScreen extends StatelessWidget {
