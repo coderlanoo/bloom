@@ -164,45 +164,69 @@ Card(
 );
 }
 
-Widget plantCard(
-    BuildContext context,
-    String name,
-    String description,
-    String emoji,
-    Color color,
-  ) {
-    return Material(
-      color: color,
-      borderRadius: BorderRadius.circular(22),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => PlantDetailsScreen(name: name, emoji: emoji),
-            ),
-          );
-        },
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Row(
-            children: [
-              PlantPhoto(name: name, emoji: emoji, width: 68, height: 68),
-              const SizedBox(width: 18),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      name,
-                      style: const TextStyle(
-                        fontSize: 21,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF526344),
-                      ),
+  Widget plantCard(
+  BuildContext context,
+  String name,
+  String description,
+  String emoji,
+  Color color,
+) {
+  final isDark = Theme.of(context).brightness == Brightness.dark;
+  final ThemeColors = Theme.of(context).colorScheme;
+
+  return Material(
+    color: isDark ? themeColors.surfaceContainerHighest : color,
+    borderRadius: BorderRadius.circular(22),
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => PlantDetailsScreen(name: name, emoji: emoji),
+          ),
+        );
+      },
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Row(
+          children: [
+            PlantPhoto(name: name, emoji: emoji, width: 68, height: 68),
+            const SizedBox(width: 18),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    name,
+                    style: TextStyle(
+                      fontSize: 21,
+                      fontWeight: FontWeight.bold,
+                      color: isDark
+                          ? themeColors.onSurface
+                          : const Color(0xFF526344),
+                  
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    description,
+                    style: TextStyle(
+                      color: isDark
+                          ? themeColors.onSurfaceVariant
+                          : const Color(0xFF777568),
+                      fontSize: 14,
                     ),
-                    const SizedBox(height: 6),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+  const SizedBox(height: 6),
                     Text(
                       description,
                       style: const TextStyle(
