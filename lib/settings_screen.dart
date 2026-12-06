@@ -1,6 +1,6 @@
 
 import 'package:flutter/material.dart';
-
+final ValueNotifier<bool> appDarkMode = ValueNotifier<bool>(false);
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
@@ -55,17 +55,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ),
 
-          SwitchListTile(
-            title: const Text('Dark Mode'),
-            subtitle: const Text('Enable dark mode'),
-            secondary: const Icon(Icons.dark_mode),
-            value: isDarkMode,
-            onChanged: (value) {
-              setState(() {
-                isDarkMode = value;
-              });
-            },
-          ),
+         SwitchListTile(
+  title: const Text('Dark Mode'),
+  subtitle: const Text('Enable dark mode'),
+  secondary: const Icon(Icons.dark_mode),
+  value: appDarkMode.value,
+           onChanged: (value) {
+  setState(() {
+    appDarkMode.value = value;
+  });
+},
 
           ListTile(
             leading: const Icon(Icons.notifications),
