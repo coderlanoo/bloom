@@ -65,7 +65,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     appDarkMode.value = value;
   });
 },
-
+),
           ListTile(
             leading: const Icon(Icons.notifications),
             title: const Text('Notifications'),
